@@ -11,7 +11,7 @@ export const portfolio: PortfolioConfig = {
       alternateCity: "Remoto",
       alternateCountry: "ES",
     },
-    avatar: "/avatar.webp",
+    avatar: "/avatar-pixel.svg",
     logo: "MT",
   },
 

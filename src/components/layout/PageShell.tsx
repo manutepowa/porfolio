@@ -1,70 +1,82 @@
-import type { ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 
-type PageShellProps = {
-  children: ReactNode
-}
+const navigation = [
+  { id: "proyectos", label: "Proyectos" },
+  { id: "open-source", label: "Open source" },
+  { id: "experiencia", label: "Experiencia" },
+  { id: "contacto", label: "Contacto ↓" },
+]
 
-export function PageShell({ children }: PageShellProps) {
+export function PageShell({ children }: { children: ReactNode }) {
+  const [activeSection, setActiveSection] = useState<string>()
+
+  useEffect(() => {
+    const sections = navigation.map(({ id }) => document.getElementById(id))
+    const updateSection = () => {
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      let current: string | undefined
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top <= window.innerHeight / 3) {
+          current = section.id
+        }
+      }
+      setActiveSection(atBottom ? "contacto" : current)
+    }
+
+    updateSection()
+    window.addEventListener("scroll", updateSection, { passive: true })
+    window.addEventListener("resize", updateSection)
+    return () => {
+      window.removeEventListener("scroll", updateSection)
+      window.removeEventListener("resize", updateSection)
+    }
+  }, [])
+
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-bg text-ink">
+    <div className="relative isolate min-h-screen bg-bg text-ink" id="inicio">
       <a
         className="sr-only z-50 bg-accent px-4 py-2 font-mono text-sm font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         href="#contenido"
       >
         Saltar al contenido
       </a>
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_320px,rgba(245,158,11,0.025),transparent_48rem)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(rgba(245,245,244,0.55)_1px,transparent_1px)] [background-size:6px_6px]" />
 
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.035),transparent_34%),radial-gradient(circle_at_12%_20%,rgba(245,158,11,0.025),transparent_24%),radial-gradient(circle_at_82%_80%,rgba(255,255,255,0.025),transparent_28%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(circle,rgba(255,255,255,0.55)_1px,transparent_1px)] [background-size:6px_6px]" />
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(115deg,transparent_0_17%,rgba(0,0,0,0.96)_17%_25%,transparent_25%_42%,rgba(0,0,0,0.92)_42%_52%,transparent_52%_100%)]" />
-
-      <header className="relative mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-6 pb-4 pt-8 sm:px-8 sm:pt-10 lg:px-10">
-        <a
-          className="font-mono text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          href="#inicio"
-        >
-          mtercero<span className="text-accent">.dev</span>
-        </a>
-        <nav aria-label="Navegación principal">
-          <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-ink-dim sm:gap-x-6">
-            <li>
+      <header className="top-0 z-20 border-b border-ink/10 bg-bg md:sticky">
+        <div className="mx-auto flex max-w-5xl flex-col px-6 py-2 font-mono sm:px-8 md:min-h-20 md:flex-row md:items-center md:justify-between md:gap-4 lg:px-10">
+          <a
+            href="#inicio"
+            aria-label="mtercero.dev · Inicio"
+            className="inline-flex min-h-12 w-fit items-center gap-3 text-sm font-semibold"
+          >
+            <svg aria-hidden="true" className="size-8 text-accent" viewBox="0 0 16 16" fill="currentColor">
+              <path fillRule="evenodd" d="M1 1h14v11H1zM2 2v9h12V2zM0 13h16v2H0z" />
+              <path d="M4 4h1v1h1v1h1v1H6v1H5v1H4V8h1V7h1V6H5V5H4zM8 8h4v1H8z" />
+            </svg>
+            <span>mtercero<span className="text-accent">.dev</span></span>
+          </a>
+          <nav
+            aria-label="Navegación principal"
+            className="flex flex-wrap gap-x-4 text-xs font-medium text-ink-dim sm:justify-between md:gap-x-5 lg:gap-x-8"
+          >
+            {navigation.map(({ id, label }) => (
               <a
-                className="transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                href="#proyectos"
+                key={id}
+                href={`#${id}`}
+                aria-current={activeSection === id ? "location" : undefined}
+                className="inline-flex min-h-12 items-center decoration-accent decoration-2 underline-offset-8 last:text-accent hover:text-ink aria-[current=location]:text-ink aria-[current=location]:underline"
               >
-                Proyectos
+                {label}
               </a>
-            </li>
-            <li>
-              <a
-                className="transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                href="#open-source"
-              >
-                Open source
-              </a>
-            </li>
-            <li>
-              <a
-                className="transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                href="#experiencia"
-              >
-                Trayectoria
-              </a>
-            </li>
-            <li>
-              <a
-                className="transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                href="#contacto"
-              >
-                Contacto
-              </a>
-            </li>
-          </ul>
-        </nav>
+            ))}
+          </nav>
+        </div>
       </header>
 
       <main
-        className="relative mx-auto w-full max-w-5xl px-6 pb-12 pt-8 sm:px-8 sm:pb-16 sm:pt-12 lg:px-10 lg:pb-20 lg:pt-16"
+        className="mx-auto max-w-5xl px-6 pt-8 sm:px-8 md:pt-16 lg:px-10"
         id="contenido"
         tabIndex={-1}
       >
