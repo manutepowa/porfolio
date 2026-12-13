@@ -9,26 +9,20 @@ type TimelineSectionProps = {
 
 export function TimelineSection({ experience, education }: TimelineSectionProps) {
   return (
-    <section className="relative scroll-mt-24 py-4 sm:py-8" id="experiencia">
-      <SectionHeader title="Experiencia" />
-      <p className="mb-4 max-w-2xl text-base leading-7 text-ink-dim sm:text-lg sm:leading-8">
-        Trayectoria construyendo productos, plataformas e integraciones para
-        instituciones, empresas y ecosistemas de innovación.
-      </p>
-      <div className="timeline relative">
+    <>
+      <section className="mb-16 md:mb-24" id="experiencia">
+        <SectionHeader title="Experiencia" />
         {experience.map((entry) => (
-          <TimelineItem entry={entry} key={entry.id} />
+          <TimelineItem entry={entry} key={entry.id} kind="experience" />
         ))}
-      </div>
+      </section>
 
-      <div className="mt-16 sm:mt-24">
+      <section className="mb-16 md:mb-24">
         <SectionHeader title="Formación" />
-        <div className="timeline relative">
-          {education.map((entry) => (
-            <TimelineItem entry={entry} key={entry.id} />
-          ))}
-        </div>
-      </div>
-    </section>
+        {education.map((entry) => (
+          <TimelineItem entry={entry} key={entry.id} kind="education" />
+        ))}
+      </section>
+    </>
   )
 }
