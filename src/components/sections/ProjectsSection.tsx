@@ -6,7 +6,6 @@ import {
   useState,
 } from "react"
 import type { Project } from "../../types/portfolio"
-import { ImagesIcon } from "../icons/ImagesIcon"
 import { ExternalLink } from "../ui/ExternalLink"
 import { SectionHeader } from "../ui/SectionHeader"
 
@@ -114,71 +113,92 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   }
 
   return (
-    <section className="scroll-mt-24 pb-16 sm:pb-24" id="proyectos">
-      <SectionHeader title="Proyectos seleccionados" />
-      <p className="mb-8 max-w-2xl text-base leading-7 text-ink-dim sm:text-lg sm:leading-8">
-        Productos digitales en los que conecto interfaz, arquitectura e
-        integraciones con IA para resolver problemas concretos.
-      </p>
+    <section className="pb-16 md:pb-24" id="proyectos">
+      <SectionHeader title="Proyectos" />
 
-      <div className="grid divide-y divide-ink/10 border-y border-ink/10">
-        {projects.map((project) => {
-          const captureCount = project.captures?.length ?? 0
+      {projects.map((project) => {
+        const featured = project.id === "perte-ai"
+        const captureCount = project.captures?.length ?? 0
+        const year = (
+          <span className="font-mono text-sm leading-normal text-accent">
+            {project.year}
+          </span>
+        )
 
-          return (
-            <article
-              className="group -mx-4 px-4 py-7 transition-colors duration-200 hover:bg-surface/35 sm:py-9"
-              key={project.id}
-            >
-              <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
-                <div>
-                  <p className="mb-2 font-mono text-xs tracking-[0.14em] text-ink-dim">
-                    {project.year} · PROYECTO
-                  </p>
-                  <h3 className="text-base font-semibold tracking-tight sm:text-lg">
-                    <ExternalLink label={project.name} url={project.url} />
-                  </h3>
-                  <p className="mt-4 max-w-3xl text-base leading-8 text-ink-dim">
-                    {project.description}
-                  </p>
+        return (
+          <article
+            className={
+              featured
+                ? "grid items-start gap-6 pb-9 md:grid-cols-2 lg:gap-10"
+                : "grid gap-2 border-t border-ink/10 py-7 md:grid-cols-[9rem_1fr] md:gap-6"
+            }
+            key={project.id}
+          >
+            {featured ? (
+              <figure className="border border-ink-faint bg-bg">
+                <div className="retro-window-bar border-b border-ink-faint">
+                  {project.id}.exe
                 </div>
+                <img
+                  alt="Ilustración de un embalse al atardecer en píxeles"
+                  className="w-full"
+                  height={88}
+                  src="/projects/perte-ai/embalse.svg"
+                  width={160}
+                />
+              </figure>
+            ) : year}
 
-                {captureCount ? (
-                  <button
-                    className="inline-flex h-10 shrink-0 items-center justify-center gap-2 self-start border border-ink/15 px-3 font-mono text-xs text-ink-dim transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                    onClick={(event) =>
-                      openCaptures(project.id, event.currentTarget)
-                    }
-                    type="button"
-                    aria-label={`Ver ${captureCount} ${captureCount === 1 ? "captura" : "capturas"} de ${project.name}`}
-                  >
-                    <ImagesIcon />
-                    Ver {captureCount} {captureCount === 1 ? "captura" : "capturas"}
-                  </button>
-                ) : (
-                  <span className="font-mono text-xs text-ink-dim/70">
-                    Sin capturas públicas
-                  </span>
-                )}
-              </div>
-
-              <ul
-                aria-label={`Tecnologías y áreas de ${project.name}`}
-                className="mt-5 flex flex-wrap gap-x-4 gap-y-2"
+            <div>
+              {featured && year}
+              <h3
+                className={
+                  featured
+                    ? "my-2 text-2xl leading-tight tracking-[-0.02em]"
+                    : "mb-2 text-lg leading-normal"
+                }
               >
-                {project.tags.map((tag) => (
-                  <li className="font-mono text-xs text-ink-dim" key={tag}>
-                    <span aria-hidden="true" className="mr-1 text-accent/70">
-                      #
-                    </span>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          )
-        })}
-      </div>
+                <ExternalLink
+                  className="font-semibold! text-ink! hover:text-accent-soft!"
+                  label={project.name}
+                  url={project.url}
+                />
+              </h3>
+              <p className="max-w-2xl text-base leading-7 text-pretty text-ink-dim">
+                {project.description}
+              </p>
+
+              {featured && (
+                <ul
+                  aria-label={`Tecnologías y áreas de ${project.name}`}
+                  className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs leading-normal text-ink-dim"
+                >
+                  {project.tags.map((tag) => (
+                    <li key={tag}>
+                      <span aria-hidden="true" className="mr-1 text-accent">
+                        #
+                      </span>
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {captureCount > 0 && (
+                <button
+                  className="flex min-h-10 cursor-pointer items-center gap-2 font-mono text-sm text-ink hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  onClick={(event) => openCaptures(project.id, event.currentTarget)}
+                  type="button"
+                  aria-label={`Ver ${captureCount} ${captureCount === 1 ? "captura" : "capturas"} de ${project.name}`}
+                >
+                  <span aria-hidden="true" className="text-accent">+</span>
+                  Ver {captureCount} {captureCount === 1 ? "captura" : "capturas"}
+                </button>
+              )}
+            </div>
+          </article>
+        )
+      })}
 
       {activeProject && activeCapture ? (
         <div

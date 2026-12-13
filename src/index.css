@@ -80,6 +80,39 @@ code {
   color: var(--color-ink);
 }
 
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .retro-window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-surface);
+    font: 0.75rem/1.5 var(--font-mono);
+  }
+
+  .retro-window-bar::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid currentColor;
+  }
+
+  .retro-window-bar::after {
+    content: "";
+    flex: 1;
+    height: 0.75rem;
+    opacity: 0.55;
+    background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 4px);
+  }
+}
+
 /* Avatar group hover — transitions-dev snippet 11 (verbatim) */
 .t-avatar {
   transform-origin: center;
