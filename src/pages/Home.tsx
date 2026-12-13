@@ -25,7 +25,7 @@ function Home() {
         education={portfolio.education}
         experience={portfolio.experience}
       />
-      <ContactSection contact={portfolio.contact} />
+      <ContactSection contact={portfolio.contact} identity={portfolio.identity} />
     </PageShell>
   )
 }
